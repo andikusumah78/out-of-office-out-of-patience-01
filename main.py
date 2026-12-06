@@ -15,9 +15,16 @@ LINE = (
 
 
 def main() -> None:
+    if not 1 <= len(LINE) <= 160:
+        raise ValueError(f"line is {len(LINE)} characters, gate is 1-160")
+    if not LINE.strip():
+        raise ValueError("line must not be only white space")
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
         f.write(LINE)
+    with open("/output/entry.txt", encoding="utf-8") as f:
+        if f.read() != LINE:
+            raise ValueError("read-back mismatch: entry.txt differs from LINE")
 
 
 if __name__ == "__main__":
